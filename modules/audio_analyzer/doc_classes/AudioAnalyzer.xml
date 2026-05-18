@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AudioAnalyzer" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Offline audio analysis for rhythm game beatmap editing.
+	</brief_description>
+	<description>
+		Decodes MP3 files and performs spectral analysis including FFT, onset detection, anchor beat detection, and BPM estimation. Results are exposed as PackedFloat32Arrays for visualization and beatmap editing. Supports binary caching for fast reload.
+	</description>
+	<methods>
+		<method name="analyze">
+			<return type="void" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Loads an MP3 file and runs the full analysis pipeline: FFT, onset detection, anchor beats, BPM estimation.
+			</description>
+		</method>
+		<method name="get_waveform">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns peak amplitude per analysis frame. Use for waveform display.
+			</description>
+		</method>
+		<method name="get_onsets_low">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns spectral flux for the low frequency band (20-300 Hz) per frame.
+			</description>
+		</method>
+		<method name="get_onsets_mid">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns spectral flux for the mid frequency band (300-4000 Hz) per frame.
+			</description>
+		</method>
+		<method name="get_onsets_high">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns spectral flux for the high frequency band (4000+ Hz) per frame.
+			</description>
+		</method>
+		<method name="get_onsets_full">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns spectral flux across all frequency bands per frame.
+			</description>
+		</method>
+		<method name="get_anchor_beats">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns times (in seconds) of detected anchor beats. Anchor beats are low-band onset peaks that coincide with full-band onsets.
+			</description>
+		</method>
+		<method name="get_bpm">
+			<return type="float" />
+			<description>
+				Returns the estimated BPM of the analyzed audio.
+			</description>
+		</method>
+		<method name="get_bpm_phase">
+			<return type="float" />
+			<description>
+				Returns the phase offset in seconds for the estimated BPM grid.
+			</description>
+		</method>
+		<method name="get_sample_rate">
+			<return type="int" />
+			<description>
+				Returns the sample rate of the analyzed audio.
+			</description>
+		</method>
+		<method name="get_frame_count">
+			<return type="int" />
+			<description>
+				Returns the number of analysis frames.
+			</description>
+		</method>
+		<method name="get_frame_time">
+			<return type="float" />
+			<param index="0" name="frame_index" type="int" />
+			<description>
+				Returns the time in seconds for a given analysis frame index.
+			</description>
+		</method>
+		<method name="save_cache">
+			<return type="int" enum="Error" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Saves all analysis data to a binary cache file.
+			</description>
+		</method>
+		<method name="load_cache">
+			<return type="int" enum="Error" />
+			<param index="0" name="path" type="String" />
+			<description>
+				Loads analysis data from a binary cache file.
+			</description>
+		</method>
+	</methods>
+</class>
